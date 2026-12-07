@@ -1,1 +1,22 @@
+from sqlalchemy import create_engine , URL
+#setting up database info
 
+user ="root"
+password = "password"
+host = "localhost"
+port = 3306
+database = 'datawarehouse'
+
+# connecting sqlalchemy and mysql
+
+url = URL.create(
+    drivername = 'mysql+pymysql',
+    username = user,
+    password = password,
+    host = host,
+    port = port,
+    database = database
+)
+
+engine = create_engine(url)
+print('MySQL Connection Successful')
