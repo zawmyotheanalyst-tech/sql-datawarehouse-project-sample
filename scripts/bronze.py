@@ -2,39 +2,52 @@ import pandas as pd
 from pathlib import Path
 from config import engine
 
-#Source folder
-souce_folder = Path('DE')
+# Source folder
+source_folder = Path(r"C:\Users\user\Downloads\DE")
 
-#Creating bronze function
+print("Bronze module imported successfully")
+
+
+# Creating Bronze function
 def load_bronze():
-    print('====================')
-    print('Loading Bronze Layer')
-    print('====================')
 
-#Find all csv files
-csv_files = list(souce_folder.rglob("*.csv"))
+    print("Loading Bronze Layer.....")
 
-if not csv_files:
-    raise FileNotFoundError("No CSV Files Found!")
+    # Find all CSV files
+    csv_files = list(source_folder.rglob("*.csv"))
 
-for file in csv_files:
-    print(f"Loading:{file.name}")
+    if not csv_files:
+        raise FileNotFoundError("No CSV Files Found!")
 
-#Read CSV Files
-source = pd.read_csv(
-    file,dtype=str,keep_default_na=False
-)
+    # Loop through every CSV file
+    for file in csv_files:
 
-#Create Table names
-bronze_table = 'bronze_'+file.stem.lower()
+        try:
+            print(f"Loading: {file.name}")
 
-#Load into Mysql
-source.to_sql(
-    name = bronze_table,
-    con=engine,
-    if_exists='replace',
-    index=False
-)
-print(f'loaded:{bronze_table}')
-print("Bronze Layer Complete")
+            # Read CSV files
+            source = pd.read_csv(
+                file,
+                dtype=str,
+                keep_default_na=False
+            )
+
+            # Create table names
+            bronze_table = "bronze_" + file.stem.lower()
+
+            # Load into MySQL
+            source.to_sql(
+                name=bronze_table,
+                con=engine,
+                if_exists="replace",
+                index=False
+            )
+
+            print(f"Loaded successfully: {bronze_table}")
+
+        except Exception as e:
+            print(f"Error loading {file.name}: {e}")
+            raise
+
+    print("Bronze Layer Complete")
 
