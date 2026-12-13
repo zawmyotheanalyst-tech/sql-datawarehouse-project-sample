@@ -2,7 +2,7 @@ from sqlalchemy import create_engine , URL
 from getpass import getpass
 #setting up database info
 
-user ="root"
+user =getpass("Enter your username: ")
 password = getpass("Enter your password:  ")
 host = "localhost"
 port = 3306
